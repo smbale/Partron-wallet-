@@ -1,0 +1,299 @@
+{
+  "entities": {
+    "WalletProfile": {
+      "title": "WalletProfile",
+      "description": "Patron wallet preferences and biometric enrollment metadata.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID matching the parent path."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Patron display name shown on wallet dossier header."
+        },
+        "preferredCurrency": {
+          "type": "string",
+          "enum": ["ZMW", "KES", "UGX", "GHS", "USD"],
+          "description": "Default billing currency."
+        },
+        "biometricEnrolledOnDevice": {
+          "type": "boolean",
+          "description": "Indicates whether strong biometric binding was verified on device."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "preferredCurrency", "biometricEnrolledOnDevice", "createdAt", "updatedAt"]
+    },
+    "SavedPaymentMethod": {
+      "title": "SavedPaymentMethod",
+      "description": "Tokenized or masked payment rail metadata saved in the patron wallet. Raw PAN, CVV, and mobile money PINs are never stored.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "railType": {
+          "type": "string",
+          "enum": ["VISA", "MASTERCARD", "APPLE_PAY", "GOOGLE_PAY", "MTN_MOMO", "AIRTEL_MONEY"],
+          "description": "Integrated payment rail identifier."
+        },
+        "label": {
+          "type": "string",
+          "description": "User-friendly nickname for the saved rail."
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["ZMW", "KES", "UGX", "GHS", "USD"],
+          "description": "Wallet billing currency associated with this rail."
+        },
+        "maskedIdentifier": {
+          "type": "string",
+          "description": "Masked card last-4 or masked MSISDN label."
+        },
+        "defaultRail": {
+          "type": "boolean",
+          "description": "Whether this rail is preferred at checkout."
+        },
+        "autoRenewalCapable": {
+          "type": "boolean",
+          "description": "Whether Stripe tokenized auto-renewal is supported."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "railType", "label", "currency", "maskedIdentifier", "defaultRail", "autoRenewalCapable", "createdAt", "updatedAt"]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Checkout or subscription transaction record routed through Stripe for Elegance Possessions or Mpelembe Media.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "merchant": {
+          "type": "string",
+          "enum": ["ELEGANCE_POSSESSIONS", "MPELEMBE_MEDIA"],
+          "description": "Merchant flow."
+        },
+        "flowType": {
+          "type": "string",
+          "enum": ["ONE_TIME_CHECKOUT", "SUBSCRIPTION_BILLING"],
+          "description": "Single cart checkout or recurring billing."
+        },
+        "railType": {
+          "type": "string",
+          "enum": ["STRIPE", "VISA", "MASTERCARD", "APPLE_PAY", "GOOGLE_PAY", "MTN_MOMO", "AIRTEL_MONEY"],
+          "description": "Payment rail used."
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["ZMW", "KES", "UGX", "GHS", "USD"],
+          "description": "Billing currency."
+        },
+        "amountMinorUnits": {
+          "type": "integer",
+          "description": "Positive amount in minor currency units."
+        },
+        "amountDisplay": {
+          "type": "string",
+          "description": "Formatted amount string."
+        },
+        "description": {
+          "type": "string",
+          "description": "Order or subscription pass summary."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["SETTLED", "PENDING_WEBHOOK", "FAILED_TIMEOUT", "CANCELLED"],
+          "description": "Settlement status."
+        },
+        "stripeSessionRef": {
+          "type": "string",
+          "description": "Stripe session or intent reference."
+        },
+        "carrierTxnRef": {
+          "type": "string",
+          "description": "Optional carrier SMS transaction reference for MTN MoMo or Airtel Money."
+        },
+        "biometricProofTag": {
+          "type": "string",
+          "description": "Cryptographic biometric authorization proof tag."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "merchant", "flowType", "railType", "currency", "amountMinorUnits", "amountDisplay", "description", "status", "stripeSessionRef", "biometricProofTag", "createdAt", "updatedAt"]
+    },
+    "PatronSubscription": {
+      "title": "PatronSubscription",
+      "description": "Recurring Mpelembe Media membership tracked in the patron wallet.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "merchant": {
+          "type": "string",
+          "enum": ["MPELEMBE_MEDIA"],
+          "description": "Subscription merchant."
+        },
+        "planName": {
+          "type": "string",
+          "description": "Subscription tier name."
+        },
+        "billingCycle": {
+          "type": "string",
+          "enum": ["MONTHLY", "ANNUAL"],
+          "description": "Recurring billing cadence."
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["ZMW", "KES", "UGX", "GHS", "USD"],
+          "description": "Billing currency."
+        },
+        "amountDisplay": {
+          "type": "string",
+          "description": "Formatted recurring amount."
+        },
+        "railType": {
+          "type": "string",
+          "enum": ["VISA", "MASTERCARD", "APPLE_PAY", "GOOGLE_PAY", "MTN_MOMO", "AIRTEL_MONEY"],
+          "description": "Payment rail for billing."
+        },
+        "renewalMode": {
+          "type": "string",
+          "enum": ["AUTO_TOKENIZED", "USSD_PUSH_PER_CYCLE"],
+          "description": "Tokenized auto-renewal vs per-cycle USSD push."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVE", "PAUSED", "CANCELLED"],
+          "description": "Subscription lifecycle status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "merchant", "planName", "billingCycle", "currency", "amountDisplay", "railType", "renewalMode", "status", "createdAt", "updatedAt"]
+    },
+    "RecoveryTicket": {
+      "title": "RecoveryTicket",
+      "description": "Failed-prompt recovery escalation log generated from the diagnostic playbook.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "symptomKey": {
+          "type": "string",
+          "enum": ["NO_PROMPT", "TIMEOUT", "DEBITED_PENDING", "CARD_DECLINED", "WALLET_MISSING"],
+          "description": "Diagnostic recovery symptom key."
+        },
+        "merchant": {
+          "type": "string",
+          "enum": ["ELEGANCE_POSSESSIONS", "MPELEMBE_MEDIA"],
+          "description": "Affected merchant."
+        },
+        "railType": {
+          "type": "string",
+          "enum": ["STRIPE", "VISA", "MASTERCARD", "APPLE_PAY", "GOOGLE_PAY", "MTN_MOMO", "AIRTEL_MONEY"],
+          "description": "Affected rail."
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["ZMW", "KES", "UGX", "GHS", "USD"],
+          "description": "Transaction currency."
+        },
+        "sessionRef": {
+          "type": "string",
+          "description": "Stripe session reference."
+        },
+        "carrierSmsRef": {
+          "type": "string",
+          "description": "Optional carrier SMS debit reference."
+        },
+        "escalationBody": {
+          "type": "string",
+          "description": "Formatted support escalation note."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["OPEN", "RESOLVED"],
+          "description": "Ticket resolution status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "symptomKey", "merchant", "railType", "currency", "sessionRef", "escalationBody", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/WalletProfile" },
+      "description": "Patron wallet profile and default billing currency."
+    },
+    "/users/{userId}/payment_methods/{methodId}": {
+      "schema": { "$ref": "#/entities/SavedPaymentMethod" },
+      "description": "User-scoped tokenized/masked payment rails."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "User-scoped checkout and subscription transactions."
+    },
+    "/users/{userId}/subscriptions/{subscriptionId}": {
+      "schema": { "$ref": "#/entities/PatronSubscription" },
+      "description": "User-scoped Mpelembe Media subscriptions."
+    },
+    "/users/{userId}/recovery_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/RecoveryTicket" },
+      "description": "User-scoped failed-prompt recovery escalation notes."
+    }
+  }
+}

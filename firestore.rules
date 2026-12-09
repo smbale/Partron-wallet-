@@ -1,0 +1,234 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Shared Hardened Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidCurrency(code) {
+      return code is string && code in ['ZMW', 'KES', 'UGX', 'GHS', 'USD'];
+    }
+
+    function isValidMerchant(merchant) {
+      return merchant is string && merchant in ['ELEGANCE_POSSESSIONS', 'MPELEMBE_MEDIA'];
+    }
+
+    function isValidSavedRailType(rail) {
+      return rail is string && rail in ['VISA', 'MASTERCARD', 'APPLE_PAY', 'GOOGLE_PAY', 'MTN_MOMO', 'AIRTEL_MONEY'];
+    }
+
+    function isValidTxnRailType(rail) {
+      return rail is string && rail in ['STRIPE', 'VISA', 'MASTERCARD', 'APPLE_PAY', 'GOOGLE_PAY', 'MTN_MOMO', 'AIRTEL_MONEY'];
+    }
+
+    function isValidTimestampBound(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    // --- Entity Validation Blueprints ---
+
+    function isValidWalletProfile(data, userId) {
+      return data.userId is string && data.userId == userId && data.userId == request.auth.uid &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+             isValidCurrency(data.preferredCurrency) &&
+             data.biometricEnrolledOnDevice is bool &&
+             isValidTimestampBound(data.createdAt) &&
+             isValidTimestampBound(data.updatedAt);
+    }
+
+    function isValidPaymentMethod(data, userId) {
+      return data.userId is string && data.userId == userId && data.userId == request.auth.uid &&
+             isValidSavedRailType(data.railType) &&
+             data.label is string && data.label.size() >= 2 && data.label.size() <= 60 &&
+             isValidCurrency(data.currency) &&
+             data.maskedIdentifier is string && data.maskedIdentifier.size() >= 2 && data.maskedIdentifier.size() <= 32 &&
+             data.defaultRail is bool &&
+             data.autoRenewalCapable is bool &&
+             isValidTimestampBound(data.createdAt) &&
+             isValidTimestampBound(data.updatedAt);
+    }
+
+    function isValidWalletTransaction(data, userId) {
+      return data.userId is string && data.userId == userId && data.userId == request.auth.uid &&
+             isValidMerchant(data.merchant) &&
+             data.flowType is string && data.flowType in ['ONE_TIME_CHECKOUT', 'SUBSCRIPTION_BILLING'] &&
+             isValidTxnRailType(data.railType) &&
+             isValidCurrency(data.currency) &&
+             data.amountMinorUnits is int && data.amountMinorUnits > 0 && data.amountMinorUnits <= 1000000000 &&
+             data.amountDisplay is string && data.amountDisplay.size() >= 1 && data.amountDisplay.size() <= 32 &&
+             data.description is string && data.description.size() >= 2 && data.description.size() <= 120 &&
+             data.status is string && data.status in ['SETTLED', 'PENDING_WEBHOOK', 'FAILED_TIMEOUT', 'CANCELLED'] &&
+             data.stripeSessionRef is string && data.stripeSessionRef.size() >= 4 && data.stripeSessionRef.size() <= 64 &&
+             (!('carrierTxnRef' in data) || (data.carrierTxnRef is string && data.carrierTxnRef.size() <= 64)) &&
+             data.biometricProofTag is string && data.biometricProofTag.size() >= 4 && data.biometricProofTag.size() <= 64 &&
+             isValidTimestampBound(data.createdAt) &&
+             isValidTimestampBound(data.updatedAt);
+    }
+
+    function isValidPatronSubscription(data, userId) {
+      return data.userId is string && data.userId == userId && data.userId == request.auth.uid &&
+             data.merchant is string && data.merchant == 'MPELEMBE_MEDIA' &&
+             data.planName is string && data.planName.size() >= 2 && data.planName.size() <= 80 &&
+             data.billingCycle is string && data.billingCycle in ['MONTHLY', 'ANNUAL'] &&
+             isValidCurrency(data.currency) &&
+             data.amountDisplay is string && data.amountDisplay.size() >= 1 && data.amountDisplay.size() <= 32 &&
+             isValidSavedRailType(data.railType) &&
+             data.renewalMode is string && data.renewalMode in ['AUTO_TOKENIZED', 'USSD_PUSH_PER_CYCLE'] &&
+             data.status is string && data.status in ['ACTIVE', 'PAUSED', 'CANCELLED'] &&
+             isValidTimestampBound(data.createdAt) &&
+             isValidTimestampBound(data.updatedAt);
+    }
+
+    function isValidRecoveryTicket(data, userId) {
+      return data.userId is string && data.userId == userId && data.userId == request.auth.uid &&
+             data.symptomKey is string && data.symptomKey in ['NO_PROMPT', 'TIMEOUT', 'DEBITED_PENDING', 'CARD_DECLINED', 'WALLET_MISSING'] &&
+             isValidMerchant(data.merchant) &&
+             isValidTxnRailType(data.railType) &&
+             isValidCurrency(data.currency) &&
+             data.sessionRef is string && data.sessionRef.size() >= 1 && data.sessionRef.size() <= 64 &&
+             (!('carrierSmsRef' in data) || (data.carrierSmsRef is string && data.carrierSmsRef.size() <= 64)) &&
+             data.escalationBody is string && data.escalationBody.size() >= 10 && data.escalationBody.size() <= 1500 &&
+             data.status is string && data.status in ['OPEN', 'RESOLVED'] &&
+             isValidTimestampBound(data.createdAt) &&
+             isValidTimestampBound(data.updatedAt);
+    }
+
+    // --- Collection Rules ---
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll(['userId', 'displayName', 'preferredCurrency', 'biometricEnrolledOnDevice', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['userId', 'displayName', 'preferredCurrency', 'biometricEnrolledOnDevice', 'createdAt', 'updatedAt']) &&
+                       isValidWalletProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidWalletProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'preferredCurrency', 'biometricEnrolledOnDevice', 'updatedAt']);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /payment_methods/{methodId} {
+        allow get: if isOwner(userId) && isValidId(methodId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(methodId) &&
+                         incoming().keys().hasAll(['userId', 'railType', 'label', 'currency', 'maskedIdentifier', 'defaultRail', 'autoRenewalCapable', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'railType', 'label', 'currency', 'maskedIdentifier', 'defaultRail', 'autoRenewalCapable', 'createdAt', 'updatedAt']) &&
+                         isValidPaymentMethod(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(methodId) &&
+                         isValidPaymentMethod(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         (
+                           incoming().diff(existing()).affectedKeys().hasOnly(['defaultRail', 'updatedAt']) ||
+                           incoming().diff(existing()).affectedKeys().hasOnly(['label', 'currency', 'maskedIdentifier', 'defaultRail', 'updatedAt'])
+                         );
+
+        allow delete: if isOwner(userId) && isValidId(methodId);
+      }
+
+      match /transactions/{transactionId} {
+        allow get: if isOwner(userId) && isValidId(transactionId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(transactionId) &&
+                         incoming().keys().hasAll(['userId', 'merchant', 'flowType', 'railType', 'currency', 'amountMinorUnits', 'amountDisplay', 'description', 'status', 'stripeSessionRef', 'biometricProofTag', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'merchant', 'flowType', 'railType', 'currency', 'amountMinorUnits', 'amountDisplay', 'description', 'status', 'stripeSessionRef', 'carrierTxnRef', 'biometricProofTag', 'createdAt', 'updatedAt']) &&
+                         isValidWalletTransaction(incoming(), userId);
+
+        // Terminal state locking: SETTLED and CANCELLED transactions cannot be mutated
+        allow update: if isOwner(userId) &&
+                         isValidId(transactionId) &&
+                         isValidWalletTransaction(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         existing().status in ['PENDING_WEBHOOK', 'FAILED_TIMEOUT'] &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['status', 'carrierTxnRef', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(transactionId);
+      }
+
+      match /subscriptions/{subscriptionId} {
+        allow get: if isOwner(userId) && isValidId(subscriptionId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(subscriptionId) &&
+                         incoming().keys().hasAll(['userId', 'merchant', 'planName', 'billingCycle', 'currency', 'amountDisplay', 'railType', 'renewalMode', 'status', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'merchant', 'planName', 'billingCycle', 'currency', 'amountDisplay', 'railType', 'renewalMode', 'status', 'createdAt', 'updatedAt']) &&
+                         isValidPatronSubscription(incoming(), userId);
+
+        // Terminal state locking: CANCELLED subscriptions cannot be mutated
+        allow update: if isOwner(userId) &&
+                         isValidId(subscriptionId) &&
+                         isValidPatronSubscription(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         existing().status in ['ACTIVE', 'PAUSED'] &&
+                         (
+                           incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) ||
+                           incoming().diff(existing()).affectedKeys().hasOnly(['railType', 'renewalMode', 'status', 'updatedAt'])
+                         );
+
+        allow delete: if isOwner(userId) && isValidId(subscriptionId);
+      }
+
+      match /recovery_tickets/{ticketId} {
+        allow get: if isOwner(userId) && isValidId(ticketId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(ticketId) &&
+                         incoming().keys().hasAll(['userId', 'symptomKey', 'merchant', 'railType', 'currency', 'sessionRef', 'escalationBody', 'status', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['userId', 'symptomKey', 'merchant', 'railType', 'currency', 'sessionRef', 'carrierSmsRef', 'escalationBody', 'status', 'createdAt', 'updatedAt']) &&
+                         isValidRecoveryTicket(incoming(), userId);
+
+        // Terminal state locking: RESOLVED tickets cannot be mutated
+        allow update: if isOwner(userId) &&
+                         isValidId(ticketId) &&
+                         isValidRecoveryTicket(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         existing().status == 'OPEN' &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['status', 'carrierSmsRef', 'updatedAt']);
+
+        allow delete: if isOwner(userId) && isValidId(ticketId);
+      }
+    }
+  }
+}

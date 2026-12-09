@@ -1,0 +1,6 @@
+{
+  "name": "Patron Wallet",
+  "description": "Biometric-secured patron wallet for Elegance Possessions checkouts and Mpelembe Media subscriptions via Stripe, cards, device wallets, MTN MoMo, and Airtel Money.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

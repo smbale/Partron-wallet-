@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Wallet Details — Patron Payment &amp; Gateway Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Geist Mono', ui-monospace, monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared semantic & interaction tokens */
+      --positive: #2b6e52;
+      --positive-bg: #e7f2ec;
+      --warning: #785008;
+      --warning-bg: #f5e6c4;
+      --error-bg: #fbeae8;
+      --info-bg: #e8f0f3;
+      --focus: #1f4e5f;
+      --terminal-bg: #17181a;
+      --terminal-ink: #faf9f5;
+      --terminal-muted: #c4bfb2;
+      --button-border: #c8c4b8;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.35rem, 1.4rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.625rem, 1.15rem + 1.6vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h1 {
+      font-size: var(--display-size);
+      line-height: 1.06;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      line-height: 1.12;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.22;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+    }
+    p + p {
+      margin-top: var(--space-md);
+    }
+
+    /* Briefing Dossier Header & Section Bars */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      max-width: 62ch;
+    }
+
+    .masthead {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* In-page jump nav */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      padding: var(--space-sm) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+    }
+    .jump-nav a {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--secondary);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+    .jump-nav a:hover {
+      color: var(--on-surface);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* KPI / Figure Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .card-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .figure-card .card-note {
+      margin-top: var(--space-xs);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Sections */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-lede {
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      max-width: 65ch;
+      margin-top: var(--space-xs);
+    }
+
+    /* Asymmetric split layout */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Aside / Callout boxes */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-box.callout-warning {
+      border-top-color: var(--warning);
+      background: var(--warning-bg);
+    }
+    .aside-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Index numbers */
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    /* Tags & Status Chips */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--rounded);
+      text-transform: uppercase;
+    }
+    .tag-ok {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .tag-warn {
+      background: var(--warning-bg);
+      color: var(--tertiary);
+    }
+    .tag-info {
+      background: var(--info-bg);
+      color: var(--secondary);
+    }
+    .tag-err {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+    .tag-placeholder {
+      background: var(--warning-bg);
+      color: var(--tertiary);
+      border: 1px dashed var(--tertiary);
+    }
+
+    /* Buttons & Controls */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    select.briefing-select {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      background-color: var(--background);
+      border: 1px solid var(--button-border);
+      border-radius: var(--rounded);
+      padding: 0.6rem 2.25rem 0.6rem 0.85rem;
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      padding: 0.6rem 1rem;
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--button-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-chip[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-chip {
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--button-border);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.5rem 0.85rem;
+      min-height: 44px;
+    }
+    .btn-chip:hover {
+      background: var(--surface-container);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* SVG Diagram wrapper */
+    .diagram-frame {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      overflow-x: auto;
+    }
+    .diagram-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    /* Container query on rail card */
+    .card-wrapper { container-type: inline-size; }
+    .rail-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      height: 100%;
+    }
+    .rail-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .rail-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: var(--on-surface);
+    }
+    .rail-type {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+    .rail-meta-list {
+      display: grid;
+      gap: var(--space-xs);
+      margin: 0;
+      padding: var(--space-sm) 0 0;
+      border-top: var(--card-border);
+      font-size: 0.92rem;
+    }
+    .rail-meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .rail-meta-row dt {
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .rail-meta-row dd {
+      margin: 0;
+      font-weight: 600;
+      text-align: right;
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+    table.briefing-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: 0.85rem var(--space-md);
+      white-space: nowrap;
+    }
+    table.briefing-table tbody td {
+      padding: 0.85rem var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      font-variant-numeric: tabular-nums;
+    }
+    table.briefing-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    .mono-code {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.88em;
+    }
+
+    /* USSD Simulator */
+    .ussd-step-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .step-tab {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      min-height: 44px;
+      display: grid;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .step-tab:hover {
+      background: var(--surface-container);
+    }
+    .step-tab[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .step-tab .step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      opacity: 0.8;
+    }
+    .step-tab .step-title {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .handset-frame {
+      background: var(--terminal-bg);
+      color: var(--terminal-ink);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      font-family: var(--font-label);
+      display: grid;
+      gap: var(--space-md);
+      border: 2px solid var(--outline);
+    }
+    .handset-statusbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--label-size);
+      color: var(--terminal-muted);
+      border-bottom: 1px solid var(--on-surface-variant);
+      padding-bottom: var(--space-xs);
+    }
+    .handset-dialog {
+      background: var(--on-surface);
+      border: 1px solid var(--on-surface-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .handset-carrier {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      width: fit-content;
+    }
+    .handset-prompt-text {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+    .handset-input-mock {
+      border-bottom: 1.5px solid var(--primary-container);
+      padding: var(--space-xs) 0;
+      color: var(--primary-container);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .checklist-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .checklist-item label {
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .checklist-progress {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    /* Recovery Troubleshooter */
+    .recovery-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .recovery-option {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .recovery-option:hover {
+      background: var(--surface-container);
+    }
+    .recovery-option[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .escalation-template {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      color: var(--on-surface);
+    }
+    .ordered-steps {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .ordered-steps li {
+      padding-left: var(--space-xs);
+    }
+
+    /* Placeholder highlight */
+    .placeholder-token {
+      font-family: var(--font-label);
+      font-size: 0.84em;
+      font-weight: 600;
+      background: var(--warning-bg);
+      color: var(--tertiary);
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--badge-radius);
+      border: 1px dashed var(--tertiary);
+      display: inline-block;
+    }
+
+    /* Footer */
+    .doc-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive adjustments */
+    @container (max-width: 340px) {
+      .rail-meta-row {
+        flex-direction: column;
+        gap: 2px;
+      }
+      .rail-meta-row dd {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .split-grid,
+      .two-col-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .ussd-step-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .ussd-step-tabs {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .control-bar {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">PATRON GUIDE</span>
+          <span class="dossier-meta">WALLET DETAILS &middot; STRIPE PAYMENT GATEWAY</span>
+        </div>
+        <span class="dossier-meta">ELEGANCE POSSESSIONS &middot; MPELEMBE MEDIA</span>
+      </div>
+
+      <div>
+        <h1>Wallet Details &amp; Checkout Guide</h1>
+        <p class="standfirst">
+          How patrons complete Elegance Possessions checkouts and Mpelembe Media subscriptions through Stripe across ZMW, KES, UGX, GHS, and USD — covering MTN MoMo, Airtel Money USSD SIM push, cards, device wallets, and failed-prompt recovery.
+        </p>
+      </div>
+
+      <div class="kpi-grid" aria-label="Payment gateway coverage overview">
+        <article class="figure-card">
+          <div class="card-kicker">Supported Currencies</div>
+          <div class="value">05</div>
+          <div class="card-note"><span class="mono-code">ZMW &middot; KES &middot; UGX &middot; GHS &middot; USD</span></div>
+        </article>
+        <article class="figure-card">
+          <div class="card-kicker">Integrated Rails</div>
+          <div class="value">07</div>
+          <div class="card-note">Stripe, Visa, Mastercard, Apple Pay, Google Pay, MTN MoMo, Airtel Money</div>
+        </article>
+        <article class="figure-card">
+          <div class="card-kicker">Merchant Flows</div>
+          <div class="value">02</div>
+          <div class="card-note">Elegance Possessions (checkout) &amp; Mpelembe Media (subscriptions)</div>
+        </article>
+        <article class="figure-card">
+          <div class="card-kicker">USSD Push Sequence</div>
+          <div class="value">05 Steps</div>
+          <div class="card-note">Real-time SIM Toolkit authorization &amp; webhook settlement</div>
+        </article>
+      </div>
+
+      <nav class="jump-nav" aria-label="Guide sections">
+        <a href="#architecture">01 Gateway Architecture</a>
+        <a href="#currencies-rails">02 Currencies &amp; Rails</a>
+        <a href="#ussd-flow">03 USSD SIM Push Flow</a>
+        <a href="#cards-wallets">04 Cards &amp; Device Wallets</a>
+        <a href="#recovery">05 Failed-Prompt Recovery</a>
+        <a href="#schedules">06 Fees, Limits &amp; Support</a>
+      </nav>
+    </header>
+
+    <!-- SECTION 01: ARCHITECTURE -->
+    <section id="architecture" class="section-block" aria-labelledby="sec-arch-title">
+      <div class="section-header">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="index-num">01</span>
+            <span class="dossier-meta">GATEWAY ARCHITECTURE</span>
+          </div>
+          <span class="dossier-meta">ONE-TIME CHECKOUT &amp; RECURRING BILLING</span>
+        </div>
+        <h2 id="sec-arch-title">Stripe routes both checkouts and subscriptions across two rail families</h2>
+        <p class="section-lede">
+          Whether you are purchasing goods at Elegance Possessions or activating a recurring membership with Mpelembe Media, Stripe serves as the unified payment gateway handling session creation, fraud screening, and settlement confirmation.
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <div class="diagram-frame">
+          <svg viewBox="0 0 720 330" width="100%" role="img" aria-label="Schematic of Elegance Possessions and Mpelembe Media routing through Stripe to Cards, Device Wallets, MTN MoMo, and Airtel Money">
+            <!-- Merchant Boxes -->
+            <rect x="16" y="34" width="185" height="92" rx="6" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="30" y="60" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">ONE-TIME CHECKOUT</text>
+            <text x="30" y="84" font-family="var(--font-headline)" font-size="17" font-weight="600" fill="var(--on-surface)">Elegance Possessions</text>
+            <text x="30" y="106" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Immediate cart capture</text>
+
+            <rect x="16" y="194" width="185" height="92" rx="6" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+            <text x="30" y="220" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">SUBSCRIPTION BILLING</text>
+            <text x="30" y="244" font-family="var(--font-headline)" font-size="17" font-weight="600" fill="var(--on-surface)">Mpelembe Media</text>
+            <text x="30" y="266" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">Monthly / annual cycle</text>
+
+            <!-- Connectors to Stripe -->
+            <path d="M 201 80 L 266 135" stroke="var(--outline)" stroke-width="1.5" fill="none"/>
+            <path d="M 201 240 L 266 185" stroke="var(--outline)" stroke-width="1.5" fill="none"/>
+            <circle cx="266" cy="135" r="3.5" fill="var(--secondary)"/>
+            <circle cx="266" cy="185" r="3.5" fill="var(--secondary)"/>
+
+            <!-- Stripe Gateway Hub -->
+            <rect x="266" y="86" width="176" height="148" rx="6" fill="var(--primary)" stroke="var(--outline)" stroke-width="1.5"/>
+            <rect x="280" y="100" width="96" height="22" rx="2" fill="var(--primary-container)"/>
+            <text x="288" y="115" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-primary-container)">GATEWAY HUB</text>
+            <text x="280" y="150" font-family="var(--font-headline)" font-size="22" font-weight="600" fill="var(--on-primary)">Stripe</text>
+            <text x="280" y="174" font-family="var(--font-label)" font-size="11" fill="var(--terminal-muted)">ZMW &middot; KES &middot; UGX &middot; GHS &middot; USD</text>
+            <text x="280" y="196" font-family="var(--font-body)" font-size="12" fill="var(--on-primary)">Session intents, 3DS2,</text>
+            <text x="280" y="213" font-family="var(--font-body)" font-size="12" fill="var(--on-primary)">&amp; webhook verification</text>
+
+            <!-- Connectors to Rails -->
+            <path d="M 442 135 L 502 82" stroke="var(--secondary)" stroke-width="2" fill="none"/>
+            <path d="M 442 185 L 502 238" stroke="var(--data-2)" stroke-width="2" fill="none"/>
+            <circle cx="502" cy="82" r="3.5" fill="var(--secondary)"/>
+            <circle cx="502" cy="238" r="3.5" fill="var(--data-2)"/>
+
+            <!-- Rail Family 1: Cards & Wallets -->
+            <rect x="502" y="24" width="202" height="122" rx="6" fill="var(--info-bg)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <text x="516" y="48" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">CARDS &amp; DEVICE WALLETS</text>
+            <text x="516" y="72" font-family="var(--font-body)" font-size="14" font-weight="700" fill="var(--on-surface)">Visa &amp; Mastercard</text>
+            <text x="516" y="92" font-family="var(--font-body)" font-size="14" font-weight="700" fill="var(--on-surface)">Apple Pay &amp; Google Pay</text>
+            <text x="516" y="118" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">Tokenized &amp; auto-renewal ready</text>
+            <text x="516" y="134" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">via 3DS2 or device biometric</text>
+
+            <!-- Rail Family 2: Mobile Money -->
+            <rect x="502" y="176" width="202" height="122" rx="6" fill="var(--warning-bg)" stroke="var(--data-2)" stroke-width="1.5"/>
+            <text x="516" y="200" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">USSD SIM PUSH RAILS</text>
+            <text x="516" y="224" font-family="var(--font-body)" font-size="14" font-weight="700" fill="var(--on-surface)">MTN MoMo</text>
+            <text x="516" y="244" font-family="var(--font-body)" font-size="14" font-weight="700" fill="var(--on-surface)">Airtel Money</text>
+            <text x="516" y="270" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">SIM Toolkit prompt to handset</text>
+            <text x="516" y="286" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">PIN approval &amp; async webhook</text>
+          </svg>
+          <div class="diagram-caption">
+            Figure 1.1 &mdash; Unified Stripe gateway orchestration separating immediate card/wallet tokenization from carrier-hosted USSD SIM push settlement.
+          </div>
+        </div>
+
+        <div class="aside-box">
+          <div class="aside-title">
+            <i data-lucide="layers" width="16" height="16" aria-hidden="true"></i>
+            Key Difference Between Merchants
+          </div>
+          <p>
+            <strong>Elegance Possessions</strong> processes single-order retail checkouts. Once Stripe receives authorization from your card, device wallet, or mobile money webhook, your order moves straight to fulfillment.
+          </p>
+          <p>
+            <strong>Mpelembe Media</strong> manages recurring subscriptions. Cards (<strong>Visa</strong>, <strong>Mastercard</strong>) and device wallets (<strong>Apple Pay</strong>, <strong>Google Pay</strong>) store a Stripe-encrypted renewal token for automatic cycle billing. <strong>MTN MoMo</strong> and <strong>Airtel Money</strong> handle initial activation or manual cycle renewal via a fresh USSD SIM push unless a carrier-approved recurring mandate is enabled for your corridor.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: CURRENCIES & RAILS EXPLORER -->
+    <section id="currencies-rails" class="section-block" aria-labelledby="sec-rails-title">
+      <div class="section-header">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="index-num">02</span>
+            <span class="dossier-meta">CURRENCIES &amp; PAYMENT RAILS</span>
+          </div>
+          <span class="dossier-meta">INTERACTIVE COMPATIBILITY MATRIX</span>
+        </div>
+        <h2 id="sec-rails-title">Check which payment rails match your currency and checkout type</h2>
+        <p class="section-lede">
+          Filter by merchant context and billing currency to see which of the seven rails are available, how authorization occurs, and whether automatic subscription renewal is supported.
+        </p>
+      </div>
+
+      <div class="control-bar" role="region" aria-label="Currency and merchant filters">
+        <div class="field-group">
+          <label class="field-label" for="filter-merchant">Merchant Context</label>
+          <select id="filter-merchant" class="briefing-select" onchange="updateRailExplorer()">
+            <option value="all">All Contexts (Checkout &amp; Subscriptions)</option>
+            <option value="elegance">Elegance Possessions — One-Time Checkout</option>
+            <option value="mpelembe">Mpelembe Media — Recurring Subscription</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label" id="currency-group-label">Billing Currency</span>
+          <div class="btn-row" role="group" aria-labelledby="currency-group-label">
+            <button type="button" class="btn btn-chip" data-currency="ALL" aria-pressed="true" onclick="setCurrencyFilter('ALL')">All</button>
+            <button type="button" class="btn btn-chip" data-currency="ZMW" aria-pressed="false" onclick="setCurrencyFilter('ZMW')">ZMW</button>
+            <button type="button" class="btn btn-chip" data-currency="KES" aria-pressed="false" onclick="setCurrencyFilter('KES')">KES</button>
+            <button type="button" class="btn btn-chip" data-currency="UGX" aria-pressed="false" onclick="setCurrencyFilter('UGX')">UGX</button>
+            <button type="button" class="btn btn-chip" data-currency="GHS" aria-pressed="false" onclick="setCurrencyFilter('GHS')">GHS</button>
+            <button type="button" class="btn btn-chip" data-currency="USD" aria-pressed="false" onclick="setCurrencyFilter('USD')">USD</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="rail-context-summary" class="aside-box" aria-live="polite"></div>
+
+      <div id="rail-cards-grid" class="card-grid"></div>
+
+      <div class="table-wrap">
+        <table class="briefing-table" aria-label="Supported currencies summary">
+          <thead>
+            <tr>
+              <th scope="col">Currency</th>
+              <th scope="col">Region / Scope</th>
+              <th scope="col">MTN MoMo</th>
+              <th scope="col">Airtel Money</th>
+              <th scope="col">Cards &amp; Device Wallets (Stripe)</th>
+              <th scope="col">Transaction Limit Placeholder</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="mono-code">ZMW</span></td>
+              <td>Zambian Kwacha</td>
+              <td><span class="tag tag-ok">Supported</span></td>
+              <td><span class="tag tag-ok">Supported</span></td>
+              <td>Visa, Mastercard, Apple Pay, Google Pay</td>
+              <td><span class="placeholder-token">[LIMIT: Min ZMW — / Max ZMW —]</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono-code">KES</span></td>
+              <td>Kenyan Shilling</td>
+              <td><span class="tag tag-warn">Not Domestic</span></td>
+              <td><span class="tag tag-ok">Supported</span></td>
+              <td>Visa, Mastercard, Apple Pay, Google Pay</td>
+              <td><span class="placeholder-token">[LIMIT: Min KES — / Max KES —]</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono-code">UGX</span></td>
+              <td>Ugandan Shilling</td>
+              <td><span class="tag tag-ok">Supported</span></td>
+              <td><span class="tag tag-ok">Supported</span></td>
+              <td>Visa, Mastercard, Apple Pay, Google Pay</td>
+              <td><span class="placeholder-token">[LIMIT: Min UGX — / Max UGX —]</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono-code">GHS</span></td>
+              <td>Ghanaian Cedi</td>
+              <td><span class="tag tag-ok">Supported</span></td>
+              <td><span class="tag tag-info">Corridor Dependent</span></td>
+              <td>Visa, Mastercard, Apple Pay, Google Pay</td>
+              <td><span class="placeholder-token">[LIMIT: Min GHS — / Max GHS —]</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono-code">USD</span></td>
+              <td>US Dollar (Global)</td>
+              <td><span class="tag tag-warn">Local FX Only</span></td>
+              <td><span class="tag tag-warn">Local FX Only</span></td>
+              <td>Visa, Mastercard, Apple Pay, Google Pay</td>
+              <td><span class="placeholder-token">[LIMIT: Min USD — / Max USD —]</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 03: USSD SIM PUSH FLOW SIMULATOR -->
+    <section id="ussd-flow" class="section-block" aria-labelledby="sec-ussd-title">
+      <div class="section-header">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="index-num">03</span>
+            <span class="dossier-meta">MOBILE MONEY USSD SIM PUSH</span>
+          </div>
+          <span class="dossier-meta">MTN MOMO &amp; AIRTEL MONEY</span>
+        </div>
+        <h2 id="sec-ussd-title">Step through the MTN MoMo and Airtel Money USSD SIM push flow</h2>
+        <p class="section-lede">
+          Mobile money payments never ask for your PIN inside the website. Instead, Stripe triggers a carrier USSD SIM Toolkit push directly to your phone so you approve the exact merchant and amount securely on your SIM.
+        </p>
+      </div>
+
+      <div class="control-bar" role="region" aria-label="USSD simulator settings">
+        <div class="field-group">
+          <span class="field-label" id="ussd-carrier-label">Mobile Money Carrier</span>
+          <div class="btn-row" role="group" aria-labelledby="ussd-carrier-label">
+            <button type="button" class="btn btn-chip" id="btn-carrier-mtn" aria-pressed="true" onclick="setUssdCarrier('mtn')">MTN MoMo</button>
+            <button type="button" class="btn btn-chip" id="btn-carrier-airtel" aria-pressed="false" onclick="setUssdCarrier('airtel')">Airtel Money</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="ussd-merchant-select">Merchant Flow</label>
+          <select id="ussd-merchant-select" class="briefing-select" onchange="updateUssdSimulator()">
+            <option value="elegance">Elegance Possessions (Order Checkout)</option>
+            <option value="mpelembe">Mpelembe Media (Subscription Pass)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="ussd-currency-select">Wallet Currency</label>
+          <select id="ussd-currency-select" class="briefing-select" onchange="updateUssdSimulator()">
+            <option value="ZMW">ZMW — Zambian Kwacha</option>
+            <option value="UGX">UGX — Ugandan Shilling</option>
+            <option value="GHS">GHS — Ghanaian Cedi</option>
+            <option value="KES">KES — Kenyan Shilling</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label" id="ussd-mode-label">Simulation Mode</span>
+          <div class="btn-row" role="group" aria-labelledby="ussd-mode-label">
+            <button type="button" class="btn btn-chip" id="btn-mode-normal" aria-pressed="true" onclick="setUssdFailureMode(false)">Normal Push</button>
+            <button type="button" class="btn btn-chip" id="btn-mode-fail" aria-pressed="false" onclick="setUssdFailureMode(true)">Simulate Timeout</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ussd-step-tabs" role="tablist" aria-label="USSD push steps">
+        <button type="button" class="step-tab" role="tab" id="ussd-tab-0" aria-selected="true" onclick="setUssdStep(0)">
+          <span class="step-num">STEP 01</span>
+          <span class="step-title">Enter SIM Number</span>
+        </button>
+        <button type="button" class="step-tab" role="tab" id="ussd-tab-1" aria-selected="false" onclick="setUssdStep(1)">
+          <span class="step-num">STEP 02</span>
+          <span class="step-title">Gateway Sends Push</span>
+        </button>
+        <button type="button" class="step-tab" role="tab" id="ussd-tab-2" aria-selected="false" onclick="setUssdStep(2)">
+          <span class="step-num">STEP 03</span>
+          <span class="step-title">SIM Overlay Opens</span>
+        </button>
+        <button type="button" class="step-tab" role="tab" id="ussd-tab-3" aria-selected="false" onclick="setUssdStep(3)">
+          <span class="step-num">STEP 04</span>
+          <span class="step-title">Approve With PIN</span>
+        </button>
+        <button type="button" class="step-tab" role="tab" id="ussd-tab-4" aria-selected="false" onclick="setUssdStep(4)">
+          <span class="step-num">STEP 05</span>
+          <span class="step-title">Webhook Settles</span>
+        </button>
+      </div>
+
+      <div class="split-grid">
+        <article class="figure-card" aria-live="polite">
+          <div class="card-kicker" id="ussd-gateway-kicker">STRIPE CHECKOUT &amp; PATRON ACTION</div>
+          <h3 id="ussd-step-heading"></h3>
+          <p id="ussd-step-body" style="margin-top: var(--space-sm);"></p>
+          <div class="aside-box" style="margin-top: var(--space-md);">
+            <div class="aside-title">Patron Check</div>
+            <p id="ussd-step-tip"></p>
+          </div>
+          <div class="btn-row" style="margin-top: var(--space-lg);">
+            <button type="button" class="btn btn-secondary" id="ussd-prev-btn" onclick="stepUssd(-1)">Previous Step</button>
+            <button type="button" class="btn btn-primary" id="ussd-next-btn" onclick="stepUssd(1)">Next Step</button>
+          </div>
+        </article>
+
+        <aside class="handset-frame" aria-label="Handset USSD SIM Toolkit screen preview">
+          <div class="handset-statusbar">
+            <span id="handset-network-label">MTN SIM 1 &middot; 4G/USSD</span>
+            <span id="handset-timer-label">STK SESSION: ACTIVE</span>
+          </div>
+          <div class="handset-dialog">
+            <span class="handset-carrier" id="handset-carrier-badge">MTN MoMo</span>
+            <div class="handset-prompt-text" id="handset-screen-text"></div>
+            <div class="handset-input-mock" id="handset-input-line"></div>
+          </div>
+          <div class="handset-statusbar" style="border-bottom: 0; border-top: 1px solid var(--on-surface-variant); padding-top: var(--space-xs); padding-bottom: 0;">
+            <span>NEVER ENTER PIN ON A WEB PAGE</span>
+            <span id="handset-currency-tag">ZMW</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 04: CARDS & DEVICE WALLETS -->
+    <section id="cards-wallets" class="section-block" aria-labelledby="sec-cards-title">
+      <div class="section-header">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="index-num">04</span>
+            <span class="dossier-meta">CARDS &amp; DEVICE WALLETS</span>
+          </div>
+          <span class="dossier-meta">VISA &middot; MASTERCARD &middot; APPLE PAY &middot; GOOGLE PAY</span>
+        </div>
+        <h2 id="sec-cards-title">Cards and device wallets deliver instant Stripe authorization and seamless renewals</h2>
+        <p class="section-lede">
+          For Mpelembe Media subscriptions or USD settlements, Visa, Mastercard, Apple Pay, and Google Pay offer the fastest authorization path with automatic renewal support.
+        </p>
+      </div>
+
+      <div class="two-col-grid">
+        <article class="figure-card">
+          <div class="card-kicker">CARD RAILS VIA STRIPE</div>
+          <h3>Visa &amp; Mastercard</h3>
+          <p style="margin-top: var(--space-sm);">
+            Stripe collects card details inside a PCI-DSS encrypted checkout frame. Both local-currency cards (<span class="mono-code">ZMW</span>, <span class="mono-code">KES</span>, <span class="mono-code">UGX</span>, <span class="mono-code">GHS</span>) and <span class="mono-code">USD</span> cards are supported, subject to your issuing bank&rsquo;s online and cross-border permissions.
+          </p>
+          <ul style="margin: var(--space-md) 0 0; padding-left: 1.2rem; display: grid; gap: var(--space-xs);">
+            <li><strong>3D Secure 2 (3DS2):</strong> Your bank may prompt for an SMS one-time passcode or an in-app biometric approval before Stripe captures funds.</li>
+            <li><strong>E-commerce toggle:</strong> Many African and international banks disable online or foreign-currency card payments by default — verify it is turned on in your banking app.</li>
+            <li><strong>Mpelembe Media renewals:</strong> Approved cards store a network-tokenized credential with Stripe for unattended cycle renewals.</li>
+          </ul>
+        </article>
+
+        <article class="figure-card">
+          <div class="card-kicker">EXPRESS DEVICE WALLETS</div>
+          <h3>Apple Pay &amp; Google Pay</h3>
+          <p style="margin-top: var(--space-sm);">
+            When your browser and device meet Stripe&rsquo;s express wallet requirements, Apple Pay or Google Pay appears above the card form so you can authorize with Face ID, Touch ID, or your Android lock credential without typing card digits.
+          </p>
+          <ul style="margin: var(--space-md) 0 0; padding-left: 1.2rem; display: grid; gap: var(--space-xs);">
+            <li><strong>Apple Pay visibility:</strong> Requires Safari on iOS, iPadOS, or macOS (or an eligible iOS browser on iOS 16+) with an active card in Apple Wallet.</li>
+            <li><strong>Google Pay visibility:</strong> Requires Chrome or a supported browser signed into a Google profile with a verified card in Google Wallet.</li>
+            <li><strong>Tokenized security:</strong> Device wallets pass a single-use cryptographic token to Stripe; your raw 16-digit card number is never exposed to the merchant.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="figure-card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <div class="card-kicker">PRE-CHECKOUT READINESS</div>
+            <h3>Confirm before clicking Pay</h3>
+          </div>
+          <span class="checklist-progress" id="checklist-progress-label" aria-live="polite">0 of 5 verified</span>
+        </div>
+        <ul class="checklist" id="readiness-checklist">
+          <li class="checklist-item">
+            <input type="checkbox" id="chk-1" onchange="updateChecklistProgress()">
+            <label for="chk-1"><strong>Online &amp; cross-border spend enabled:</strong> Your Visa or Mastercard allows e-commerce transactions in your chosen billing currency (<span class="mono-code">ZMW</span>, <span class="mono-code">KES</span>, <span class="mono-code">UGX</span>, <span class="mono-code">GHS</span>, or <span class="mono-code">USD</span>).</label>
+          </li>
+          <li class="checklist-item">
+            <input type="checkbox" id="chk-2" onchange="updateChecklistProgress()">
+            <label for="chk-2"><strong>3D Secure channel reachable:</strong> You have access to your bank&rsquo;s mobile app or SMS OTP line to approve the 3DS2 challenge before it expires.</label>
+          </li>
+          <li class="checklist-item">
+            <input type="checkbox" id="chk-3" onchange="updateChecklistProgress()">
+            <label for="chk-3"><strong>Device wallet browser match:</strong> Use Safari for Apple Pay or Chrome/Android for Google Pay if you prefer biometric express checkout.</label>
+          </li>
+          <li class="checklist-item">
+            <input type="checkbox" id="chk-4" onchange="updateChecklistProgress()">
+            <label for="chk-4"><strong>Active SIM &amp; signal (MoMo / Airtel Money):</strong> The SIM registered to your mobile wallet is active in your phone with cellular signal and Do-Not-Disturb disabled for SIM Toolkit prompts.</label>
+          </li>
+          <li class="checklist-item">
+            <input type="checkbox" id="chk-5" onchange="updateChecklistProgress()">
+            <label for="chk-5"><strong>Balance covers total + fee buffer:</strong> Your wallet or card balance covers the checkout subtotal plus any applicable <span class="placeholder-token">[FEE PLACEHOLDER]</span>.</label>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 05: FAILED-PROMPT RECOVERY -->
+    <section id="recovery" class="section-block" aria-labelledby="sec-recovery-title">
+      <div class="section-header">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="index-num">05</span>
+            <span class="dossier-meta">FAILED-PROMPT RECOVERY</span>
+          </div>
+          <span class="dossier-meta">DIAGNOSTIC PLAYBOOK</span>
+        </div>
+        <h2 id="sec-recovery-title">Diagnose and recover from failed prompts without risking double charges</h2>
+        <p class="section-lede">
+          Select what happened during your checkout or subscription attempt to view the exact recovery sequence and generate a pre-formatted support note.
+        </p>
+      </div>
+
+      <div class="aside-box callout-warning">
+        <div class="aside-title">
+          <i data-lucide="alert-triangle" width="16" height="16" aria-hidden="true"></i>
+          Critical Rule Before Retrying
+        </div>
+        <p>
+          If your phone shows an SMS debit from <strong>MTN MoMo</strong> or <strong>Airtel Money</strong>—or a pending bank alert—while the checkout screen still says &ldquo;Processing&rdquo; or &ldquo;Failed,&rdquo; <strong>do not submit a second payment immediately</strong>. Wait through the <span class="placeholder-token">[RECONCILIATION WINDOW PLACEHOLDER: e.g., 5&ndash;15 minutes]</span> for the carrier webhook to settle, then escalate using the SMS reference ID below.
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <div class="recovery-list" role="group" aria-label="Select failure symptom">
+          <button type="button" class="recovery-option" data-symptom="no-prompt" aria-pressed="true" onclick="selectRecovery('no-prompt')">
+            <span>1. No USSD SIM push prompt appeared on my phone</span>
+            <i data-lucide="chevron-right" width="18" height="18" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="recovery-option" data-symptom="timeout" aria-pressed="false" onclick="selectRecovery('timeout')">
+            <span>2. USSD prompt timed out or was accidentally dismissed</span>
+            <i data-lucide="chevron-right" width="18" height="18" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="recovery-option" data-symptom="debited-pending" aria-pressed="false" onclick="selectRecovery('debited-pending')">
+            <span>3. Money was deducted, but checkout still shows Pending or Failed</span>
+            <i data-lucide="chevron-right" width="18" height="18" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="recovery-option" data-symptom="card-declined" aria-pressed="false" onclick="selectRecovery('card-declined')">
+            <span>4. Visa / Mastercard or 3D Secure check was declined</span>
+            <i data-lucide="chevron-right" width="18" height="18" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="recovery-option" data-symptom="wallet-missing" aria-pressed="false" onclick="selectRecovery('wallet-missing')">
+            <span>5. Apple Pay or Google Pay button did not appear or failed</span>
+            <i data-lucide="chevron-right" width="18" height="18" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <article class="figure-card" id="recovery-detail-panel" aria-live="polite">
+          <div class="card-kicker" id="rec-kicker">RECOVERY PROTOCOL</div>
+          <h3 id="rec-title"></h3>
+          <p id="rec-cause" style="margin-top: var(--space-sm); color: var(--on-surface-variant);"></p>
+
+          <h4 style="font-family: var(--font-label); font-size: var(--label-size); text-transform: uppercase; letter-spacing: 0.05em; margin-top: var(--space-md);">Do This Now</h4>
+          <ol class="ordered-steps" id="rec-steps" style="margin-top: var(--space-xs);"></ol>
+
+          <div class="aside-box" style="margin-top: var(--space-md);">
+            <div class="aside-title">Avoid This</div>
+            <p id="rec-avoid"></p>
+          </div>
+
+          <div style="margin-top: var(--space-md); display: grid; gap: var(--space-xs);">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <span class="field-label">Support Escalation Template</span>
+              <button type="button" class="btn btn-secondary" id="copy-template-btn" onclick="copyEscalationTemplate()">
+                <i data-lucide="copy" width="15" height="15" aria-hidden="true"></i>
+                Copy Escalation Template
+              </button>
+            </div>
+            <pre class="escalation-template" id="rec-template"></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 06: FEES, LIMITS & SUPPORT PLACEHOLDERS -->
+    <section id="schedules" class="section-block" aria-labelledby="sec-schedules-title">
+      <div class="section-header">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="index-num">06</span>
+            <span class="dossier-meta">FEES, LIMITS &amp; SUPPORT</span>
+          </div>
+          <span class="dossier-meta">CONFIGURATION PLACEHOLDERS</span>
+        </div>
+        <h2 id="sec-schedules-title">Fee schedules, transaction limits, and support desk placeholders</h2>
+        <p class="section-lede">
+          All commercial fee percentages, per-currency transaction ceilings, and live support endpoints below are structured as explicit placeholders to be populated with finalized merchant and carrier terms.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="briefing-table" aria-label="Fee schedule placeholders by payment rail">
+          <thead>
+            <tr>
+              <th scope="col">Payment Rail</th>
+              <th scope="col">Elegance Possessions Checkout Fee</th>
+              <th scope="col">Mpelembe Media Subscription Fee</th>
+              <th scope="col">FX / Carrier Surcharge Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Stripe &mdash; Visa / Mastercard</strong></td>
+              <td><span class="placeholder-token">[FEE PLACEHOLDER: X.X% + $0.XX]</span></td>
+              <td><span class="placeholder-token">[FEE PLACEHOLDER: X.X% + $0.XX / cycle]</span></td>
+              <td><span class="placeholder-token">[FX PLACEHOLDER: X.X% cross-currency spread if card currency differs]</span></td>
+            </tr>
+            <tr>
+              <td><strong>Apple Pay / Google Pay (via Stripe)</strong></td>
+              <td><span class="placeholder-token">[FEE PLACEHOLDER: Standard Stripe card rate]</span></td>
+              <td><span class="placeholder-token">[FEE PLACEHOLDER: Standard Stripe billing rate]</span></td>
+              <td>No additional device-wallet markup from Apple or Google; bank FX rules apply.</td>
+            </tr>
+            <tr>
+              <td><strong>MTN MoMo (USSD SIM Push)</strong></td>
+              <td><span class="placeholder-token">[FEE PLACEHOLDER: X.X% or carrier tariff]</span></td>
+              <td><span class="placeholder-token">[FEE PLACEHOLDER: X.X% per push renewal]</span></td>
+              <td>Confirm whether carrier tariff is merchant-absorbed or patron-borne at checkout.</td>
+            </tr>
+            <tr>
+              <td><strong>Airtel Money (USSD SIM Push)</strong></td>
+              <td><span class="placeholder-token">[FEE PLACEHOLDER: X.X% or carrier tariff]</span></td>
+              <td><span class="placeholder-token">[FEE PLACEHOLDER: X.X% per push renewal]</span></td>
+              <td>Confirm whether carrier tariff is merchant-absorbed or patron-borne at checkout.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table class="briefing-table" aria-label="Transaction limit placeholders by currency">
+          <thead>
+            <tr>
+              <th scope="col">Currency</th>
+              <th scope="col">Minimum Checkout / Plan</th>
+              <th scope="col">Maximum Single Card / Wallet Order</th>
+              <th scope="col">Mobile Money Per-Txn &amp; Daily Cap</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="mono-code">ZMW</span></td>
+              <td><span class="placeholder-token">[MIN PLACEHOLDER: ZMW —]</span></td>
+              <td><span class="placeholder-token">[MAX PLACEHOLDER: ZMW —]</span></td>
+              <td><span class="placeholder-token">[MOMO CAP PLACEHOLDER: Carrier tier limit ZMW —]</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono-code">KES</span></td>
+              <td><span class="placeholder-token">[MIN PLACEHOLDER: KES —]</span></td>
+              <td><span class="placeholder-token">[MAX PLACEHOLDER: KES —]</span></td>
+              <td><span class="placeholder-token">[AIRTEL CAP PLACEHOLDER: Carrier tier limit KES —]</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono-code">UGX</span></td>
+              <td><span class="placeholder-token">[MIN PLACEHOLDER: UGX —]</span></td>
+              <td><span class="placeholder-token">[MAX PLACEHOLDER: UGX —]</span></td>
+              <td><span class="placeholder-token">[MOMO CAP PLACEHOLDER: Carrier tier limit UGX —]</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono-code">GHS</span></td>
+              <td><span class="placeholder-token">[MIN PLACEHOLDER: GHS —]</span></td>
+              <td><span class="placeholder-token">[MAX PLACEHOLDER: GHS —]</span></td>
+              <td><span class="placeholder-token">[MOMO CAP PLACEHOLDER: Carrier tier limit GHS —]</span></td>
+            </tr>
+            <tr>
+              <td><span class="mono-code">USD</span></td>
+              <td><span class="placeholder-token">[MIN PLACEHOLDER: USD —]</span></td>
+              <td><span class="placeholder-token">[MAX PLACEHOLDER: USD —]</span></td>
+              <td>N/A &mdash; <span class="mono-code">USD</span> settles via Stripe card &amp; device-wallet rails.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="two-col-grid">
+        <article class="figure-card">
+          <div class="card-kicker">RETAIL CHECKOUT SUPPORT</div>
+          <h3>Elegance Possessions Patron Desk</h3>
+          <dl class="rail-meta-list" style="margin-top: var(--space-md);">
+            <div class="rail-meta-row">
+              <dt>Support Email</dt>
+              <dd><span class="placeholder-token">[EMAIL: orders@elegance-possessions-domain]</span></dd>
+            </div>
+            <div class="rail-meta-row">
+              <dt>Phone / WhatsApp</dt>
+              <dd><span class="placeholder-token">[PHONE: +XXX XXX XXX XXX]</span></dd>
+            </div>
+            <div class="rail-meta-row">
+              <dt>Operating Hours</dt>
+              <dd><span class="placeholder-token">[HOURS: Mon&ndash;Sat HH:MM&ndash;HH:MM]</span></dd>
+            </div>
+            <div class="rail-meta-row">
+              <dt>Response SLA</dt>
+              <dd><span class="placeholder-token">[SLA: Within X business hours]</span></dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="figure-card">
+          <div class="card-kicker">SUBSCRIPTION BILLING SUPPORT</div>
+          <h3>Mpelembe Media Patron Desk</h3>
+          <dl class="rail-meta-list" style="margin-top: var(--space-md);">
+            <div class="rail-meta-row">
+              <dt>Billing Email</dt>
+              <dd><span class="placeholder-token">[EMAIL: billing@mpelembe-media-domain]</span></dd>
+            </div>
+            <div class="rail-meta-row">
+              <dt>Phone / WhatsApp</dt>
+              <dd><span class="placeholder-token">[PHONE: +XXX XXX XXX XXX]</span></dd>
+            </div>
+            <div class="rail-meta-row">
+              <dt>Operating Hours</dt>
+              <dd><span class="placeholder-token">[HOURS: Mon&ndash;Fri HH:MM&ndash;HH:MM]</span></dd>
+            </div>
+            <div class="rail-meta-row">
+              <dt>Response SLA</dt>
+              <dd><span class="placeholder-token">[SLA: Within X business hours]</span></dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      <span>WALLET DETAILS PATRON GUIDE &middot; ELEGANCE POSSESSIONS &amp; MPELEMBE MEDIA</span>
+      <span>INTEGRATED PAYMENT GATEWAY: STRIPE &middot; ALL FEE, LIMIT &amp; CONTACT FIELDS MARKED AS PLACEHOLDERS</span>
+    </footer>
+
+  </main>
+
+  <script>
+    const RAILS = [
+      {
+        id: `stripe`,
+        name: `Stripe Gateway`,
+        type: `Core Payment Orchestrator`,
+        currencies: [`ZMW`, `KES`, `UGX`, `GHS`, `USD`],
+        elegance: `Supported`,
+        mpelembe: `Supported (Auto-Billing Engine)`,
+        authMethod: `Checkout Session + Webhooks`,
+        note: `Coordinates cards, Apple Pay, Google Pay, and reconciliation state across both merchants.`
+      },
+      {
+        id: `visa`,
+        name: `Visa`,
+        type: `Card Rail (Credit / Debit / Prepaid)`,
+        currencies: [`ZMW`, `KES`, `UGX`, `GHS`, `USD`],
+        elegance: `Supported`,
+        mpelembe: `Auto-Renewal Ready`,
+        authMethod: `3D Secure 2 (OTP / App)`,
+        note: `Requires online and international e-commerce permissions enabled with your issuing bank.`
+      },
+      {
+        id: `mastercard`,
+        name: `Mastercard`,
+        type: `Card Rail (Credit / Debit / Prepaid)`,
+        currencies: [`ZMW`, `KES`, `UGX`, `GHS`, `USD`],
+        elegance: `Supported`,
+        mpelembe: `Auto-Renewal Ready`,
+        authMethod: `3D Secure 2 (Identity Check)`,
+        note: `Supports tokenized recurring charges on Mpelembe Media and single checkouts on Elegance Possessions.`
+      },
+      {
+        id: `apple-pay`,
+        name: `Apple Pay`,
+        type: `Device Wallet (Safari / iOS / macOS)`,
+        currencies: [`ZMW`, `KES`, `UGX`, `GHS`, `USD`],
+        elegance: `Supported`,
+        mpelembe: `Auto-Renewal Ready`,
+        authMethod: `Face ID / Touch ID`,
+        note: `Appears automatically in Safari when a supported Visa or Mastercard is provisioned in Apple Wallet.`
+      },
+      {
+        id: `google-pay`,
+        name: `Google Pay`,
+        type: `Device Wallet (Chrome / Android)`,
+        currencies: [`ZMW`, `KES`, `UGX`, `GHS`, `USD`],
+        elegance: `Supported`,
+        mpelembe: `Auto-Renewal Ready`,
+        authMethod: `Device Biometric / PIN`,
+        note: `Appears in Chrome or Android checkout when a card is saved in your Google Wallet.`
+      },
+      {
+        id: `mtn-momo`,
+        name: `MTN MoMo`,
+        type: `Mobile Money (USSD SIM Push)`,
+        currencies: [`ZMW`, `UGX`, `GHS`],
+        elegance: `Supported`,
+        mpelembe: `Push Per Cycle / Mandate`,
+        authMethod: `Handset STK Push + MoMo PIN`,
+        note: `Available for ZMW, UGX, and GHS wallets. Not domestic for KES; USD routes via card or device wallet.`
+      },
+      {
+        id: `airtel-money`,
+        name: `Airtel Money`,
+        type: `Mobile Money (USSD SIM Push)`,
+        currencies: [`ZMW`, `KES`, `UGX`, `GHS`],
+        elegance: `Supported`,
+        mpelembe: `Push Per Cycle / Mandate`,
+        authMethod: `Handset STK Push + Airtel PIN`,
+        note: `Covers ZMW, KES, and UGX directly (GHS corridor dependent). USD routes via card or device wallet.`
+      }
+    ];
+
+    let activeCurrencyFilter = `ALL`;
+
+    function setCurrencyFilter(currency) {
+      activeCurrencyFilter = currency;
+      const buttons = document.querySelectorAll(`[data-currency]`);
+      buttons.forEach(function (btn) {
+        btn.setAttribute(`aria-pressed`, btn.getAttribute(`data-currency`) === currency ? `true` : `false`);
+      });
+      updateRailExplorer();
+    }
+
+    function updateRailExplorer() {
+      const merchantSelect = document.getElementById(`filter-merchant`);
+      const summaryEl = document.getElementById(`rail-context-summary`);
+      const gridEl = document.getElementById(`rail-cards-grid`);
+      if (!merchantSelect || !summaryEl || !gridEl) return;
+
+      const merchant = merchantSelect.value;
+      const currency = activeCurrencyFilter;
+
+      let contextText = ``;
+      if (merchant === `elegance`) {
+        contextText = `Showing rails for <strong>Elegance Possessions</strong> one-time checkouts`;
+      } else if (merchant === `mpelembe`) {
+        contextText = `Showing rails for <strong>Mpelembe Media</strong> recurring subscriptions`;
+      } else {
+        contextText = `Showing all <strong>7 integrated rails</strong> across both merchants`;
+      }
+
+      if (currency === `ALL`) {
+        contextText += ` across all 5 currencies (<strong>ZMW, KES, UGX, GHS, USD</strong>).`;
+      } else {
+        contextText += ` filtered for <strong>` + currency + `</strong>.`;
+      }
+
+      if (merchant === `mpelembe`) {
+        contextText += ` Cards and device wallets renew automatically via Stripe tokens; mobile money rails prompt by USSD push per cycle unless carrier mandate is active.`;
+      }
+
+      summaryEl.innerHTML = `<div class="aside-title">Active Filter Summary</div><p>` + contextText + `</p>`;
+
+      const cardsHtml = RAILS.map(function (rail) {
+        const supportsCurrency = currency === `ALL` || rail.currencies.indexOf(currency) !== -1;
+        let badgeClass = `tag-ok`;
+        let badgeLabel = `Available`;
+
+        if (!supportsCurrency) {
+          badgeClass = `tag-warn`;
+          badgeLabel = currency === `USD` ? `Local FX Only` : `Check Corridor`;
+        } else if (merchant === `mpelembe` && (rail.id === `mtn-momo` || rail.id === `airtel-money`)) {
+          badgeClass = `tag-info`;
+          badgeLabel = `Push / Mandate`;
+        } else if (rail.id === `airtel-money` && currency === `GHS`) {
+          badgeClass = `tag-info`;
+          badgeLabel = `Corridor Check`;
+        }
+
+        const renewalVal = merchant === `elegance` ? rail.elegance : rail.mpelembe;
+        const currencyStr = rail.currencies.join(` · `);
+
+        return `
+          <div class="card-wrapper">
+            <article class="rail-card" style="opacity: ${supportsCurrency ? `1` : `0.68`};">
+              <div class="rail-card-head">
+                <div>
+                  <div class="rail-name">${rail.name}</div>
+                  <div class="rail-type">${rail.type}</div>
+                </div>
+                <span class="tag ${badgeClass}">${badgeLabel}</span>
+              </div>
+              <p style="font-size: 0.92rem; color: var(--on-surface-variant);">${rail.note}</p>
+              <dl class="rail-meta-list">
+                <div class="rail-meta-row">
+                  <dt>Currencies</dt>
+                  <dd>${currencyStr}</dd>
+                </div>
+                <div class="rail-meta-row">
+                  <dt>${merchant === `elegance` ? `Checkout` : `Subscription`}</dt>
+                  <dd>${renewalVal}</dd>
+                </div>
+                <div class="rail-meta-row">
+                  <dt>Authorization</dt>
+                  <dd>${rail.authMethod}</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+        `;
+      }).join(``);
+
+      gridEl.innerHTML = cardsHtml;
+    }
+
+    /* USSD SIM Push Simulator */
+    let ussdCarrier = `mtn`;
+    let ussdStepIndex = 0;
+    let ussdFailureMode = false;
+
+    const CURRENCY_SAMPLES = {
+      ZMW: `ZMW 250.00`,
+      KES: `KES 1,800.00`,
+      UGX: `UGX 45,000`,
+      GHS: `GHS 185.00`
+    };
+
+    function setUssdCarrier(carrier) {
+      ussdCarrier = carrier;
+      const btnMtn = document.getElementById(`btn-carrier-mtn`);
+      const btnAirtel = document.getElementById(`btn-carrier-airtel`);
+      if (btnMtn) btnMtn.setAttribute(`aria-pressed`, carrier === `mtn` ? `true` : `false`);
+      if (btnAirtel) btnAirtel.setAttribute(`aria-pressed`, carrier === `airtel` ? `true` : `false`);
+      updateUssdSimulator();
+    }
+
+    function setUssdFailureMode(isFail) {
+      ussdFailureMode = isFail;
+      const btnNorm = document.getElementById(`btn-mode-normal`);
+      const btnFail = document.getElementById(`btn-mode-fail`);
+      if (btnNorm) btnNorm.setAttribute(`aria-pressed`, !isFail ? `true` : `false`);
+      if (btnFail) btnFail.setAttribute(`aria-pressed`, isFail ? `true` : `false`);
+      updateUssdSimulator();
+    }
+
+    function setUssdStep(idx) {
+      ussdStepIndex = idx;
+      updateUssdSimulator();
+    }
+
+    function stepUssd(delta) {
+      const next = ussdStepIndex + delta;
+      if (next >= 0 && next <= 4) {
+        ussdStepIndex = next;
+        updateUssdSimulator();
+      }
+    }
+
+    function updateUssdSimulator() {
+      const merchantSel = document.getElementById(`ussd-merchant-select`);
+      const currencySel = document.getElementById(`ussd-currency-select`);
+      const headingEl = document.getElementById(`ussd-step-heading`);
+      const bodyEl = document.getElementById(`ussd-step-body`);
+      const tipEl = document.getElementById(`ussd-step-tip`);
+      const prevBtn = document.getElementById(`ussd-prev-btn`);
+      const nextBtn = document.getElementById(`ussd-next-btn`);
+      const networkEl = document.getElementById(`handset-network-label`);
+      const timerEl = document.getElementById(`handset-timer-label`);
+      const badgeEl = document.getElementById(`handset-carrier-badge`);
+      const screenEl = document.getElementById(`handset-screen-text`);
+      const inputEl = document.getElementById(`handset-input-line`);
+      const currTagEl = document.getElementById(`handset-currency-tag`);
+
+      if (!merchantSel || !currencySel || !headingEl || !bodyEl || !tipEl || !screenEl || !inputEl) return;
+
+      const merchant = merchantSel.value === `elegance` ? `Elegance Possessions` : `Mpelembe Media`;
+      const merchantPurpose = merchantSel.value === `elegance` ? `Order Checkout` : `Subscription Pass`;
+      const currency = currencySel.value;
+      const sampleAmount = CURRENCY_SAMPLES[currency] || `ZMW 250.00`;
+      const carrierLabel = ussdCarrier === `mtn` ? `MTN MoMo` : `Airtel Money`;
+      const carrierShort = ussdCarrier === `mtn` ? `MTN SIM 1 · 4G/STK` : `AIRTEL SIM 1 · 4G/STK`;
+
+      for (let i = 0; i < 5; i++) {
+        const tab = document.getElementById(`ussd-tab-` + i);
+        if (tab) {
+          tab.setAttribute(`aria-selected`, i === ussdStepIndex ? `true` : `false`);
+        }
+      }
+
+      if (prevBtn) prevBtn.disabled = ussdStepIndex === 0;
+      if (nextBtn) nextBtn.disabled = ussdStepIndex === 4;
+
+      const corridorWarning = (ussdCarrier === `mtn` && currency === `KES`)
+        ? `Note: MTN MoMo is not a domestic KES wallet in Kenya; choose Airtel Money or Visa/Mastercard/Apple Pay/Google Pay for KES.`
+        : `Ensure your ` + carrierLabel + ` wallet holds ` + sampleAmount + ` plus any carrier fee placeholder.`;
+
+      const normalSteps = [
+        {
+          title: `01. Select ${carrierLabel} & confirm your SIM number`,
+          body: `At the Stripe checkout for ${merchant}, select ${carrierLabel} under ${currency} and enter the registered mobile number (MSISDN) matching the active SIM in your handset.`,
+          tip: corridorWarning,
+          timer: `STK SESSION: READY`,
+          screen: `Browser Checkout (${merchant})\nRail: ${carrierLabel}\nAmount: ${sampleAmount}\nPhone: +260 9X XXX XXXX (Sample)\n\nWaiting for you to tap Pay Now.`,
+          input: `ACTION: TAP PAY ON CHECKOUT`
+        },
+        {
+          title: `02. Stripe initiates payment intent & dispatches push`,
+          body: `Stripe locks the checkout session in "Awaiting Action" and dispatches an encrypted collection request to the ${carrierLabel} gateway. Keep the checkout page open while your carrier routes the SIM push.`,
+          tip: `Do not refresh or close the browser tab during this 5–10 second handoff.`,
+          timer: `STK SESSION: DISPATCHING`,
+          screen: `Incoming Carrier Notification...\nFrom: ${carrierLabel} Gateway\nMerchant: ${merchant}\nRef: STRIPE-INT-8841\n\nWaking phone SIM Toolkit...`,
+          input: `CONNECTING TO HANDSET...`
+        },
+        {
+          title: `03. USSD SIM Toolkit overlay unlocks on your phone`,
+          body: `A full-screen system USSD/STK modal pops over your phone screen—even if your phone is locked. Verify that the merchant name (${merchant}) and amount (${sampleAmount}) match your browser screen.`,
+          tip: `If no prompt appears within 20 seconds, check signal bars, disable Wi-Fi Calling, or open your carrier app's Pending Approvals menu.`,
+          timer: `STK SESSION: 90s LEFT`,
+          screen: `${carrierLabel} Payment Request\nPay: ${merchant}\nFor: ${merchantPurpose}\nAmount: ${sampleAmount}\nFee: [FEE PLACEHOLDER]\n\n1. Approve\n2. Cancel`,
+          input: `REPLY: 1 (APPROVE)`
+        },
+        {
+          title: `04. Enter your ${carrierLabel} PIN privately on the handset`,
+          body: `Enter your 4- or 5-digit ${carrierLabel} PIN directly inside the handset USSD overlay and tap Send. Your PIN stays strictly between your SIM and your mobile network—it is never transmitted to Stripe or the website.`,
+          tip: `Verify the amount one last time before pressing Send. Entering an incorrect PIN 3 times may lock your mobile wallet.`,
+          timer: `STK SESSION: 45s LEFT`,
+          screen: `${carrierLabel} Authorization\nMerchant: ${merchant}\nTotal: ${sampleAmount}\n\nEnter your ${carrierLabel} PIN to confirm:`,
+          input: `PIN: • • • •   [SEND]`
+        },
+        {
+          title: `05. Carrier sends SMS receipt & webhook updates checkout`,
+          body: `Your carrier debits ${sampleAmount}, sends an SMS transaction receipt to your phone, and fires an asynchronous webhook to Stripe. The ${merchant} screen updates from Processing to Paid / Active.`,
+          tip: `Save the carrier SMS Transaction ID until your ${merchant} confirmation email arrives.`,
+          timer: `STK SESSION: SETTLED`,
+          screen: `Confirmed. You paid ${sampleAmount} to ${merchant} (${merchantPurpose}).\n\nTxn ID: MM-2026-99142\nStatus: COMPLETED`,
+          input: `CHECKOUT STATUS: PAID`
+        }
+      ];
+
+      const failSteps = [
+        normalSteps[0],
+        normalSteps[1],
+        {
+          title: `03. SIM push delayed or blocked on handset`,
+          body: `In a failure scenario, the USSD overlay may fail to surface because the SIM is in Slot 2, the phone has weak cellular signal, or Do-Not-Disturb / carrier STK blocks suppressed the popup.`,
+          tip: `Check your carrier USSD approval menu manually (or carrier app notifications) before trying again.`,
+          timer: `STK SESSION: TIMEOUT RISK`,
+          screen: `No USSD Popup Received\nPossible causes:\n- Dual-SIM data mismatch\n- Wi-Fi Calling / VoLTE drop\n- Carrier STK queue delay`,
+          input: `STATUS: NO PROMPT RECEIVED`
+        },
+        {
+          title: `04. Prompt expires before PIN submission`,
+          body: `The carrier USSD window closes after 60–120 seconds without a PIN. Stripe marks the attempt as Expired / Requires Payment Method so no funds leave your wallet.`,
+          tip: `Check your wallet balance via SMS/USSD first. If untouched, return to checkout and trigger one fresh push.`,
+          timer: `STK SESSION: EXPIRED (0s)`,
+          screen: `Connection problem or invalid MMI / Session timed out.\n\nNo PIN submitted.\nPlease restart transaction from merchant checkout.`,
+          input: `STATUS: TIMED OUT`
+        },
+        {
+          title: `05. Recovery: Wait for webhook or escalate with SMS Ref`,
+          body: `If you did enter your PIN right as the screen closed and received a debit SMS, do not pay again immediately. Wait through [RECONCILIATION WINDOW PLACEHOLDER] for Stripe's webhook to reconcile, or copy the escalation note in Section 05.`,
+          tip: `Never submit two consecutive pushes while the first debit is still reconciling.`,
+          timer: `STK SESSION: RECOVERY`,
+          screen: `Check SMS Receipts:\n1) No debit SMS -> Safe to retry once.\n2) Debit SMS received -> Hold & share Txn ID with support.`,
+          input: `GO TO SECTION 05 RECOVERY`
+        }
+      ];
+
+      const activeStep = (ussdFailureMode ? failSteps : normalSteps)[ussdStepIndex];
+
+      headingEl.textContent = activeStep.title;
+      bodyEl.textContent = activeStep.body;
+      tipEl.textContent = activeStep.tip;
+      if (networkEl) networkEl.textContent = carrierShort;
+      if (timerEl) timerEl.textContent = activeStep.timer;
+      if (badgeEl) badgeEl.textContent = carrierLabel;
+      screenEl.textContent = activeStep.screen;
+      inputEl.textContent = activeStep.input;
+      if (currTagEl) currTagEl.textContent = currency;
+    }
+
+    /* Readiness Checklist */
+    function updateChecklistProgress() {
+      const boxes = document.querySelectorAll(`#readiness-checklist input[type="checkbox"]`);
+      const label = document.getElementById(`checklist-progress-label`);
+      if (!label) return;
+      let checked = 0;
+      boxes.forEach(function (box) {
+        if (box.checked) checked++;
+      });
+      label.textContent = checked + ` of ` + boxes.length + ` verified` + (checked === boxes.length ? ` — Ready to pay` : ``);
+    }
+
+    /* Failed-Prompt Recovery Playbook */
+    const RECOVERY_CASES = {
+      "no-prompt": {
+        kicker: `SYMPTOM 01 · SILENT / MISSING USSD PUSH`,
+        title: `No USSD SIM push prompt appeared on my phone`,
+        cause: `Typically caused by dual-SIM routing mismatch, weak cellular signal, Wi-Fi Calling / VoLTE blocking USSD packets, or a typo in the mobile number country code.`,
+        steps: [
+          `Confirm your browser checkout number matches the active MTN MoMo or Airtel Money SIM currently receiving cellular bars.`,
+          `Temporarily switch off Wi-Fi Calling or Airplane Mode, and ensure the mobile money SIM is set as primary for calls/SMS.`,
+          `Open your carrier's mobile app or dial your carrier's My Approvals / Pending Requests USSD menu to see if the push is queued.`,
+          `Confirm no debit SMS arrived, then return to Stripe checkout and trigger one fresh payment request.`
+        ],
+        avoid: `Do not tap Pay repeatedly in rapid succession—queued pushes can arrive back-to-back and confuse which session is active.`,
+        template: `Merchant: [Elegance Possessions / Mpelembe Media]\nStripe Checkout / Session ID: [SESSION_ID]\nRail & Currency: [MTN MoMo / Airtel Money] — [ZMW/KES/UGX/GHS]\nPhone Number (last 4 digits): [XXXX]\nIssue: No USSD SIM push prompt arrived after initiating checkout.\nWallet Debited?: No debit SMS received.`
+      },
+      "timeout": {
+        kicker: `SYMPTOM 02 · SESSION EXPIRED BEFORE PIN`,
+        title: `USSD prompt timed out or was accidentally dismissed`,
+        cause: `Carrier SIM Toolkit overlays auto-close after roughly 60–120 seconds for security. Pressing Back or Home on Android/iOS also cancels the USSD session.`,
+        steps: [
+          `Check your mobile money SMS inbox to confirm no debit occurred.`,
+          `Keep your phone unlocked and stay on the checkout screen before retrying.`,
+          `Tap Retry / Pay Again on the Stripe checkout page to generate a fresh intent and new 90-second SIM push.`,
+          `Enter your PIN promptly once the new prompt appears.`
+        ],
+        avoid: `Do not enter your PIN into an old/stale USSD prompt after refreshing the browser checkout—start from the newest session.`,
+        template: `Merchant: [Elegance Possessions / Mpelembe Media]\nStripe Checkout / Session ID: [SESSION_ID]\nRail & Currency: [MTN MoMo / Airtel Money] — [ZMW/KES/UGX/GHS]\nTimestamp: [YYYY-MM-DD HH:MM]\nIssue: USSD prompt timed out before PIN submission and retry failed.`
+      },
+      "debited-pending": {
+        kicker: `SYMPTOM 03 · ASYNC WEBHOOK DELAY`,
+        title: `Money was deducted, but checkout still shows Pending or Failed`,
+        cause: `Mobile carrier settlement confirmed on your phone, but the asynchronous webhook callback to Stripe was delayed by network congestion or session timeout.`,
+        steps: [
+          `Screenshot or copy your carrier SMS Transaction ID (e.g., MTN MoMo / Airtel Money reference) and exact timestamp.`,
+          `Wait through [RECONCILIATION WINDOW PLACEHOLDER: e.g., 5–15 minutes] and check your email for an Elegance Possessions order receipt or Mpelembe Media activation notice.`,
+          `If the order or subscription remains unpaid after the reconciliation window, copy the escalation template below and send it to the corresponding support desk.`
+        ],
+        avoid: `Never submit a second payment while an SMS-confirmed debit is awaiting webhook reconciliation.`,
+        template: `URGENT — DEBITED BUT UNCONFIRMED\nMerchant: [Elegance Possessions / Mpelembe Media]\nStripe Session ID: [SESSION_ID]\nCarrier SMS Transaction ID: [MOMO_OR_AIRTEL_TXN_ID]\nCurrency & Amount Debited: [ZMW/KES/UGX/GHS + AMOUNT]\nTimestamp of SMS: [YYYY-MM-DD HH:MM]\nAction Requested: Reconcile webhook or process refund.`
+      },
+      "card-declined": {
+        kicker: `SYMPTOM 04 · CARD OR 3DS2 AUTHORIZATION DECLINE`,
+        title: `Visa / Mastercard or 3D Secure check was declined`,
+        cause: `Most declines stem from bank e-commerce toggles being turned off, cross-border / USD FX limits on local-currency cards, insufficient balance for fee buffers, or missed 3DS2 OTP verification.`,
+        steps: [
+          `Open your bank's mobile app and verify "Online Payments" and "International / Cross-Border Transactions" are enabled.`,
+          `Verify your daily card spend ceiling exceeds the checkout amount plus any FX spread.`,
+          `Retry once and complete the 3D Secure 2 OTP or in-app banking approval within the prompt window.`,
+          `Alternatively, switch to Apple Pay, Google Pay, or MTN MoMo / Airtel Money (for ZMW, KES, UGX, GHS).`
+        ],
+        avoid: `Avoid retrying the exact same declined card more than 2–3 times, which can trigger automated bank fraud locks.`,
+        template: `Merchant: [Elegance Possessions / Mpelembe Media]\nStripe Session ID: [SESSION_ID]\nRail & Currency: [Visa / Mastercard] — [ZMW/KES/UGX/GHS/USD]\nCard Last 4 Digits: [XXXX]\nIssue: Bank confirmed card is active for online spend, but Stripe 3DS2 / checkout declined.`
+      },
+      "wallet-missing": {
+        kicker: `SYMPTOM 05 · EXPRESS DEVICE WALLET AVAILABILITY`,
+        title: `Apple Pay or Google Pay button did not appear or failed`,
+        cause: `Device wallets only render when browser, OS, and wallet provisioning align (Safari for Apple Pay; Chrome/Android with saved card for Google Pay).`,
+        steps: [
+          `For Apple Pay: switch from Chrome/in-app social browsers to Safari on iOS/macOS and verify a valid Visa or Mastercard is active in Apple Wallet.`,
+          `For Google Pay: open checkout in Chrome (not an embedded social-app webview) signed into your Google profile with a verified card.`,
+          `If the express wallet still fails 3DS verification, enter your Visa or Mastercard directly in Stripe's card fields or use MTN MoMo / Airtel Money where eligible.`
+        ],
+        avoid: `Do not check out inside an embedded social-media in-app browser, which frequently suppresses Apple Pay and Google Pay sheets.`,
+        template: `Merchant: [Elegance Possessions / Mpelembe Media]\nStripe Session ID: [SESSION_ID]\nDevice & Browser: [e.g., iOS Safari / Android Chrome]\nWallet Attempted: [Apple Pay / Google Pay]\nCurrency: [ZMW/KES/UGX/GHS/USD]\nIssue: Express wallet failed or did not appear at checkout.`
+      }
+    };
+
+    let activeRecoveryKey = `no-prompt`;
+
+    function selectRecovery(key) {
+      if (!RECOVERY_CASES[key]) return;
+      activeRecoveryKey = key;
+
+      const btns = document.querySelectorAll(`.recovery-option`);
+      btns.forEach(function (btn) {
+        btn.setAttribute(`aria-pressed`, btn.getAttribute(`data-symptom`) === key ? `true` : `false`);
+      });
+
+      const data = RECOVERY_CASES[key];
+      const kickerEl = document.getElementById(`rec-kicker`);
+      const titleEl = document.getElementById(`rec-title`);
+      const causeEl = document.getElementById(`rec-cause`);
+      const stepsEl = document.getElementById(`rec-steps`);
+      const avoidEl = document.getElementById(`rec-avoid`);
+      const templateEl = document.getElementById(`rec-template`);
+      const copyBtn = document.getElementById(`copy-template-btn`);
+
+      if (kickerEl) kickerEl.textContent = data.kicker;
+      if (titleEl) titleEl.textContent = data.title;
+      if (causeEl) causeEl.textContent = `Likely Cause: ` + data.cause;
+      if (avoidEl) avoidEl.textContent = data.avoid;
+      if (templateEl) templateEl.textContent = data.template;
+
+      if (stepsEl) {
+        stepsEl.innerHTML = data.steps.map(function (step) {
+          return `<li>` + step + `</li>`;
+        }).join(``);
+      }
+
+      if (copyBtn) {
+        copyBtn.innerHTML = `<i data-lucide="copy" width="15" height="15" aria-hidden="true"></i> Copy Escalation Template`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
+    function copyEscalationTemplate() {
+      const templateEl = document.getElementById(`rec-template`);
+      const copyBtn = document.getElementById(`copy-template-btn`);
+      if (!templateEl || !copyBtn) return;
+
+      const text = templateEl.textContent || ``;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          copyBtn.textContent = `Copied to clipboard`;
+        }).catch(function () {
+          copyBtn.textContent = `Select text above to copy`;
+        });
+      } else {
+        copyBtn.textContent = `Select text above to copy`;
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      updateRailExplorer();
+      updateUssdSimulator();
+      updateChecklistProgress();
+      selectRecovery(`no-prompt`);
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
